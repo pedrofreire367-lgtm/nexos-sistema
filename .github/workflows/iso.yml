@@ -1,0 +1,13 @@
+name: Gerar ISO
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: unzip nexos.zip
+      - run: docker run --privileged -v "$PWD/nexos:/nexos" debian:trixie sh /nexos/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nexos-iso
+          path: nexos/*.iso
